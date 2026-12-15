@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-431-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4311",
+  "ontologySha256": "7fbdc789b0cb9cdda4bf343f728dbbe2ad6eea22f6e7f2f242eb10459204121b",
+  "ontologyMetadataSha256": "12f1810b5e365aeae8ca24005ae2eba72f21126078d8757c90b202f3ea9f02ad",
+  "sdkTreeSha256": "70ad60035b3995e2c025e566b1aab562c53d6ed17bbdf171758a0c51bc0206b5",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2d996f5678bfec8a1cd6566ca23064e18445995390f7f1af274a11727c6f27b1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "45e72649a989787b66bb24fb521dfa4adcc9b1ab78eabef7f8a056874c6bfef0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "94ef21295b92952335f6104ef3c531c8b02da98a4bfba612fabdad9167071470"
+    },
+    {
+      "path": "sdk/ontology/actions/approveJournalEntry.ts",
+      "sha256": "76a2f5363bfd04e4bc7d901b34c4cb352ddab05904fcd896587bb4a481078526"
+    },
+    {
+      "path": "sdk/ontology/actions/computeTrialBalance.ts",
+      "sha256": "fd232cbd518b01d67359a7a590cddc289b87a5ed8a6b3546a4f56840b3467478"
+    },
+    {
+      "path": "sdk/ontology/actions/draftJournalEntry.ts",
+      "sha256": "15ce0a2dccbf9032e22370099c0d6ddda10f362ceb33c64993c0b995202a26da"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateJournalEntry.ts",
+      "sha256": "f4861f314ce8b7c7f3ae89be813dbb8a82ff7f26c92fef656f080ae4a0549042"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSourceDocument.ts",
+      "sha256": "759f21a71c482564de722db8c1ea16f1df31a12da2c4035fc33137b2b789d1bd"
+    },
+    {
+      "path": "sdk/ontology/actions/submitTaxFiling.ts",
+      "sha256": "3dd1bf12811718e6c2cc8dffd10226d0877577632f4e28b46839c88b56d65528"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "962f5c4acbcf08430e56013a1670308486fcb8c0c2e17d2e35d492bce94197a5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e668cc7c25e0a965e185dc31b52b33ed7042e313affc0a5789e0694d80be1ba2"
+    },
+    {
+      "path": "sdk/ontology/objects/BookkeepingAdvisor.ts",
+      "sha256": "5839881e25f0185c12741e78712892c82fecd76ca313f497999083c25a1f4fbd"
+    },
+    {
+      "path": "sdk/ontology/objects/JournalEntry.ts",
+      "sha256": "272554e396d56e04ebf428d7212aea11c33646f40655e4d9bf1c3e7cf9f6a4e7"
+    },
+    {
+      "path": "sdk/ontology/objects/LedgerAccount.ts",
+      "sha256": "56fc12bd603191beab93eb37426aaebf285598221c17566e863c1b9bc0da38d3"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceDocument.ts",
+      "sha256": "0eff7dc9795ceafd8ffd0f823a9c4a8083f3442301c9ecabe8eb5f35e559deb8"
+    },
+    {
+      "path": "sdk/ontology/objects/TaxFiling.ts",
+      "sha256": "87bc6e9b2b4ee85166ddd0a46768d8553d0626d2536dee75b3fb8e861eae7523"
+    },
+    {
+      "path": "sdk/ontology/objects/TrialBalance.ts",
+      "sha256": "e5e7e6863879d77780b4897adc88daa1896b3a43e2834900c874dff7e9eb45c9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

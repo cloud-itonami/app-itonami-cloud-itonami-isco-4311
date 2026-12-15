@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4311
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitybookkeepingservice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4311")
+  (:iri-base "https://itonami.cloud/ns/community-bookkeeping-service#")
+
+  (class :community-bookkeeping-service/JournalEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-bookkeeping-service/DomainGovernedArtifact])
+    (:primary-key :community-bookkeeping-service/entityId)
+    (:required [:community-bookkeeping-service/entityId :community-bookkeeping-service/entryNumber :community-bookkeeping-service/postingDate :community-bookkeeping-service/debitTotal :community-bookkeeping-service/creditTotal :community-bookkeeping-service/status :community-bookkeeping-service/isBalanced])
+    (:invariant "A journal entry draft must cite at least one registered source document belonging to the same entity; an entry without a source document is")
+    (:meaning "governor"))
+
+  (class :community-bookkeeping-service/SourceDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:community-bookkeeping-service/DomainGovernedArtifact])
+    (:primary-key :community-bookkeeping-service/entityId)
+    (:required [:community-bookkeeping-service/entityId :community-bookkeeping-service/documentId :community-bookkeeping-service/documentType :community-bookkeeping-service/issueDate :community-bookkeeping-service/totalAmount :community-bookkeeping-service/isRegistered])
+    (:invariant "The debit total of any journal entry must exactly equal the credit total; a human approver can never override this mathematical constraint.")
+    (:meaning "governor"))
+
+  (class :community-bookkeeping-service/LedgerAccount
+    (:extends [:kotoba/Resource])
+    (:implements [:community-bookkeeping-service/DomainGovernedArtifact])
+    (:primary-key :community-bookkeeping-service/entityId)
+    (:required [:community-bookkeeping-service/entityId :community-bookkeeping-service/accountCode :community-bookkeeping-service/accountName :community-bookkeeping-service/accountType :community-bookkeeping-service/openingBalance :community-bookkeeping-service/isActive])
+    (:invariant "Every journal entry draft must pass through the BookkeepingAdvisor before reaching the governor; the advisor recommends approve, hold, or es")
+    (:meaning "advisor"))
+
+  (class :community-bookkeeping-service/TaxFiling
+    (:extends [:kotoba/Resource])
+    (:implements [:community-bookkeeping-service/DomainGovernedArtifact])
+    (:primary-key :community-bookkeeping-service/entityId)
+    (:required [:community-bookkeeping-service/entityId :community-bookkeeping-service/filingType :community-bookkeeping-service/fiscalPeriod :community-bookkeeping-service/taxableAmount :community-bookkeeping-service/taxDue :community-bookkeeping-service/submissionDate])
+    (:invariant "A journal entry with the same entryNumber and postingDate must not be posted more than once; the system enforces idempotency at the store la")
+    (:meaning "actor"))
+
+  (class :community-bookkeeping-service/TrialBalance
+    (:extends [:kotoba/Resource])
+    (:implements [:community-bookkeeping-service/DomainGovernedArtifact])
+    (:primary-key :community-bookkeeping-service/entityId)
+    (:required [:community-bookkeeping-service/entityId :community-bookkeeping-service/asOfDate :community-bookkeeping-service/totalDebits :community-bookkeeping-service/totalCredits :community-bookkeeping-service/isBalanced :community-bookkeeping-service/accountCount])
+    (:invariant "Once a trial balance is computed and a tax filing is submitted for a fiscal period, no new journal entries may be posted to that period with")
+    (:meaning "governor"))
+
+  (class :community-bookkeeping-service/BookkeepingAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:community-bookkeeping-service/DomainGovernedArtifact])
+    (:primary-key :community-bookkeeping-service/entityId)
+    (:required [:community-bookkeeping-service/entityId :community-bookkeeping-service/advisorId :community-bookkeeping-service/confidenceScore :community-bookkeeping-service/recommendation :community-bookkeeping-service/lastRunAt :community-bookkeeping-service/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The cognitive advisor actor that reviews journal entry drafts and recommends approval or escalation."))
+
+  (relation :community-bookkeeping-service/journalEntryCitesSourceDocument
+    (:from :community-bookkeeping-service/JournalEntry)
+    (:to :community-bookkeeping-service/SourceDocument)
+    (:foreign-key :community-bookkeeping-service/entityId))
+
+  (relation :community-bookkeeping-service/journalEntryPostsToLedgerAccount
+    (:from :community-bookkeeping-service/JournalEntry)
+    (:to :community-bookkeeping-service/LedgerAccount)
+    (:foreign-key :community-bookkeeping-service/entityId))
+
+  (relation :community-bookkeeping-service/ledgerAccountFeedsTrialBalance
+    (:from :community-bookkeeping-service/LedgerAccount)
+    (:to :community-bookkeeping-service/TrialBalance)
+    (:foreign-key :community-bookkeeping-service/entityId))
+
+  (relation :community-bookkeeping-service/trialBalanceDrivesTaxFiling
+    (:from :community-bookkeeping-service/TrialBalance)
+    (:to :community-bookkeeping-service/TaxFiling)
+    (:foreign-key :community-bookkeeping-service/entityId))
+
+  (relation :community-bookkeeping-service/bookkeepingAdvisorReviewsJournalEntry
+    (:from :community-bookkeeping-service/BookkeepingAdvisor)
+    (:to :community-bookkeeping-service/JournalEntry)
+    (:foreign-key :community-bookkeeping-service/entityId))
+
+  (action :community-bookkeeping-service/register-source-document
+    (:target :community-bookkeeping-service/SourceDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new source document and mark it as verified for citation by journal entries."))
+
+  (action :community-bookkeeping-service/draft-journal-entry
+    (:target :community-bookkeeping-service/JournalEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new journal entry draft requiring a valid source document citation and balanced debit-credit totals."))
+
+  (action :community-bookkeeping-service/approve-journal-entry
+    (:target :community-bookkeeping-service/JournalEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a pending journal entry after advisor review, enforcing the double-entry balance invariant."))
+
+  (action :community-bookkeeping-service/compute-trial-balance
+    (:target :community-bookkeeping-service/TrialBalance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a trial balance snapshot from all active ledger accounts for the specified period."))
+
+  (action :community-bookkeeping-service/submit-tax-filing
+    (:target :community-bookkeeping-service/TaxFiling)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a tax filing derived from the trial balance, recording the submission timestamp."))
+
+  (action :community-bookkeeping-service/escalate-journal-entry
+    (:target :community-bookkeeping-service/JournalEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Hold a journal entry for human review when the advisor confidence is below threshold or invariants are violated."))
+
+)
