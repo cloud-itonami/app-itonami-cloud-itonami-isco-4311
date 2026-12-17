@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JournalEntry } from './JournalEntry.js';
+import type { Isco4311SchemeEntry } from './Isco4311SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BookkeepingAdvisor {
+export namespace Isco4311Receipt {
   export type PropertyKeys =
-    | 'advisorId'
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastRunAt'
-    | 'recommendation'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly reviewedJournalEntries: JournalEntry.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4311SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advisorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConfidenceScore'
-     */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace BookkeepingAdvisor {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace BookkeepingAdvisor {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Recommendation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recommendation: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace BookkeepingAdvisor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BookkeepingAdvisor, BookkeepingAdvisor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4311Receipt, Isco4311Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BookkeepingAdvisor.Props = keyof BookkeepingAdvisor.Props,
-  > = $Osdk.Instance<BookkeepingAdvisor, OPTIONS, K>;
+    K extends keyof Isco4311Receipt.Props = keyof Isco4311Receipt.Props,
+  > = $Osdk.Instance<Isco4311Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BookkeepingAdvisor.Props = keyof BookkeepingAdvisor.Props,
+    K extends keyof Isco4311Receipt.Props = keyof Isco4311Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BookkeepingAdvisor extends $ObjectTypeDefinition {
+export interface Isco4311Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BookkeepingAdvisor';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4311Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BookkeepingAdvisor.ObjectSet;
-    props: BookkeepingAdvisor.Props;
-    linksType: BookkeepingAdvisor.Links;
-    strictProps: BookkeepingAdvisor.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BookkeepingAdvisor';
-    description: 'The cognitive advisor actor that reviews journal entry drafts and recommends approval or escalation.';
-    displayName: '帳簿相談役';
+    objectSet: Isco4311Receipt.ObjectSet;
+    props: Isco4311Receipt.Props;
+    linksType: Isco4311Receipt.Links;
+    strictProps: Isco4311Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4311Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4311.';
+    displayName: 'ISCO-4311 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface BookkeepingAdvisor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewedJournalEntries: $ObjectMetadata.Link<JournalEntry, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4311SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisorId'
+       *   display name: 'CanonicalTargetId'
        */
-      advisorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConfidenceScore'
-       */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface BookkeepingAdvisor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface BookkeepingAdvisor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'ReceiptId'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Recommendation'
+       *   display name: 'RepositoryAnchorId'
        */
-      recommendation: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface BookkeepingAdvisor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.BookkeepingAdvisor';
+    rid: 'ri.Isco4311Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BookkeepingAdvisor = {
+export const Isco4311Receipt = {
   type: 'object',
-  apiName: 'BookkeepingAdvisor',
+  apiName: 'Isco4311Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BookkeepingAdvisor',
+    rid: 'ri.Isco4311Receipt',
   },
-} satisfies BookkeepingAdvisor & { internalDoNotUseMetadata: { rid: string } } as BookkeepingAdvisor;
+} satisfies Isco4311Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4311Receipt;
