@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LedgerAccount } from './LedgerAccount.js';
-import type { TaxFiling } from './TaxFiling.js';
+import type { Isco4311ConceptNode } from './Isco4311ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TrialBalance {
+export namespace Isco4311CrosswalkEdge {
   export type PropertyKeys =
-    | 'accountCount'
-    | 'asOfDate'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBalanced'
-    | 'totalCredits'
-    | 'totalDebits'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceTrialBalances: TaxFiling.ObjectSet;
-    readonly trialBalances: $SingleLinkAccessor<LedgerAccount>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4311ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccountCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accountCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AsOfDate'
+     *   display name: 'ConceptNodeId'
      */
-    readonly asOfDate: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace TrialBalance {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace TrialBalance {
     /**
      *   property status: active
      *
-     *   display name: 'IsBalanced'
+     *   display name: 'MappingRelation'
      */
-    readonly isBalanced: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalCredits'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly totalCredits: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalDebits'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalDebits: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace TrialBalance {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TrialBalance, TrialBalance.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4311CrosswalkEdge, Isco4311CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TrialBalance.Props = keyof TrialBalance.Props,
-  > = $Osdk.Instance<TrialBalance, OPTIONS, K>;
+    K extends keyof Isco4311CrosswalkEdge.Props = keyof Isco4311CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4311CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TrialBalance.Props = keyof TrialBalance.Props,
+    K extends keyof Isco4311CrosswalkEdge.Props = keyof Isco4311CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TrialBalance extends $ObjectTypeDefinition {
+export interface Isco4311CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TrialBalance';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4311CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TrialBalance.ObjectSet;
-    props: TrialBalance.Props;
-    linksType: TrialBalance.Links;
-    strictProps: TrialBalance.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TrialBalance';
-    description: 'A trial balance snapshot aggregating all ledger account balances for a given period.';
-    displayName: '試算表';
+    objectSet: Isco4311CrosswalkEdge.ObjectSet;
+    props: Isco4311CrosswalkEdge.Props;
+    linksType: Isco4311CrosswalkEdge.Links;
+    strictProps: Isco4311CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4311CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4311 concepts to external registries.';
+    displayName: 'ISCO-4311 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface TrialBalance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceTrialBalances: $ObjectMetadata.Link<TaxFiling, true>;
-      trialBalances: $ObjectMetadata.Link<LedgerAccount, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco4311ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccountCount'
+       *   display name: 'CanonicalTargetId'
        */
-      accountCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AsOfDate'
+       *   display name: 'ConceptNodeId'
        */
-      asOfDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface TrialBalance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface TrialBalance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBalanced'
+       *   display name: 'MappingRelation'
        */
-      isBalanced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalCredits'
+       *   display name: 'OntologyVerificationState'
        */
-      totalCredits: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalDebits'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalDebits: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface TrialBalance extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TrialBalance';
+    rid: 'ri.Isco4311CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TrialBalance = {
+export const Isco4311CrosswalkEdge = {
   type: 'object',
-  apiName: 'TrialBalance',
+  apiName: 'Isco4311CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TrialBalance',
+    rid: 'ri.Isco4311CrosswalkEdge',
   },
-} satisfies TrialBalance & { internalDoNotUseMetadata: { rid: string } } as TrialBalance;
+} satisfies Isco4311CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4311CrosswalkEdge;
